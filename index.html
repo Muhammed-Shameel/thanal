@@ -162,7 +162,7 @@ body{
 }
 .launch-screen::before{
   content: "";
-  position: fixed;
+  position: absolute;
   width: min(94vw, 58svh);
   height: min(94vw, 58svh);
   left: 50%;
@@ -184,7 +184,7 @@ body{
   pointer-events: none;
 }
 .launch-rays{
-  position: fixed;
+  position: absolute;
   inset: -18%;
   opacity: 0;
   transform: translate3d(-2%, 1%, 0) scale(1);
@@ -215,7 +215,7 @@ body{
   transform: translate3d(2%, -1%, 0) scale(1.012);
 }
 .launch-tree{
-  position: fixed;
+  position: absolute;
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom) + 8svh);
   width: min(68vw, 34svh);
@@ -286,18 +286,10 @@ body{
   transform: translate3d(0, 12px, 0);
 }
 .launch-mark {
-    margin: 0 0 2rem 0;
-
-    opacity: 0;
-    filter: blur(7px);
-
-    transform: translateY(12px);
-
-    font-size: clamp(2.8rem, 7vw, 3.8rem);
-
-    line-height: 1;
-
-    text-shadow: 0 0 34px rgba(226, 162, 86, 0.18);
+    position: static;
+    transform: none;
+    font-size: 3.2rem;
+    margin-bottom: 2rem;
 }
 .launch-reminder{
   width: 100%;
@@ -330,7 +322,7 @@ body{
   transition: opacity 0.95s ease, filter 0.95s ease, transform 0.95s ease;
 }
 .launch-particles{
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
