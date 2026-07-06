@@ -152,9 +152,9 @@ body{
   z-index: 100;
   display: block;
   padding:
-    calc(env(safe-area-inset-top) + 4svh)
+    calc(env(safe-area-inset-top) + 6svh)
     var(--page-pad-x)
-    calc(env(safe-area-inset-bottom) + 7svh);
+    calc(env(safe-area-inset-bottom) + 8svh);
   background:
     radial-gradient(circle at 50% 58%, rgba(176,116,58,0.08), rgba(8,10,13,0) 34%),
     #050608;
@@ -169,7 +169,7 @@ body{
   width: min(94vw, 58svh);
   height: min(94vw, 58svh);
   left: 50%;
-  top: 48svh;
+  top: 42svh;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(226,162,86,0.22) 0%, rgba(226,162,86,0.11) 34%, rgba(226,162,86,0) 72%);
   opacity: 0;
@@ -287,11 +287,11 @@ body{
 .launch-mark{
   position: absolute;
   left: 50%;
-  top: 43svh;
+  top: 38svh;
   margin: 0;
   opacity: 0;
   filter: blur(7px);
-  transform: translate3d(-50%, calc(-50% + 1.2svh), 0);
+  transform: translate3d(-50%, -50%, 0);
   font-size: clamp(4rem, 10.2svh, 5.7rem);
   line-height: 1;
   text-shadow: 0 0 34px rgba(226,162,86,0.18);
@@ -299,9 +299,9 @@ body{
 .launch-reminder{
   position: absolute;
   left: 50%;
-  top: 61.5svh;
-  width: min(82vw, 38svh);
-  max-width: 330px;
+  top: 72svh;
+  width: min(85vw, 42svh);
+  max-width: 350px;
   margin: 0;
   transform: translateX(-50%);
 }
@@ -1253,7 +1253,7 @@ button{ font-family: inherit; }
   <section class="screen is-active" id="screen-home" aria-label="Home">
     <div class="horizon" id="home-horizon">
       <div class="horizon-content">
-        <p class="greeting arabic" id="home-greeting" lang="ar">السلام عليكم ورحمة الله وبركاته</p>
+        <p class="greeting arabic" id="home-greeting" lang="ar">&nbsp;</p>
         <p class="greeting-date" id="home-date">&nbsp;</p>
         <p class="home-reminder-label">Today's Reminder</p>
         <p class="home-reminder" id="home-reminder">&nbsp;</p>
@@ -1854,6 +1854,7 @@ button{ font-family: inherit; }
       if(closed) return;
       closed = true;
       timers.forEach(window.clearTimeout);
+      els.launchScreen.style.transition = 'opacity 1.5s ease, visibility 1.5s ease';
       els.launchScreen.classList.add('is-hidden');
     }
 
@@ -1865,12 +1866,12 @@ button{ font-family: inherit; }
       return;
     }
 
-    later(function(){ els.launchScreen.classList.add('is-lit'); }, 1200);
+    later(function(){ els.launchScreen.classList.add('is-lit'); }, 800);
     later(function(){ els.launchSkip.classList.add('is-visible'); }, 2000);
-    later(function(){ els.launchScreen.classList.add('show-mark'); }, 2200);
-    later(function(){ els.launchScreen.classList.add('show-reminder'); }, 3300);
-    later(function(){ els.launchScreen.classList.add('show-source'); }, 3750);
-    later(finish, 6800);
+    later(function(){ els.launchScreen.classList.add('show-mark'); }, 1200);
+    later(function(){ els.launchScreen.classList.add('show-reminder'); }, 3000);
+    later(function(){ els.launchScreen.classList.add('show-source'); }, 3500);
+    later(finish, 6500);
   }
 
   function registerServiceWorker(){
