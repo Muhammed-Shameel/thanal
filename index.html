@@ -286,10 +286,26 @@ body{
   transform: translate3d(0, 12px, 0);
 }
 .launch-mark {
-    position: static;
-    transform: none;
-    font-size: 3.2rem;
-    margin-bottom: 2rem;
+    position: absolute;
+    left: 50%;
+    top: 45svh;
+    transform: translate3d(-50%, -50%, 0);
+    margin: 0;
+    opacity: 0;
+    filter: blur(7px);
+
+    font-size: clamp(2.2rem, 5svh, 3rem);
+    line-height: 1;
+    text-shadow: 0 0 34px rgba(226, 162, 86, 0.18);
+}
+
+/* iPhone / small screens */
+@media (max-width: 480px) {
+    .launch-mark {
+        top: 42svh;
+        font-size: 2.4rem; /* fixed = more stable on iPhone */
+        filter: blur(5px);  /* slightly tighter look */
+    }
 }
 .launch-reminder{
   width: 100%;
