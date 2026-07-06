@@ -150,11 +150,8 @@ body{
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: block;
-  padding:
-    calc(env(safe-area-inset-top) + 6svh)
-    var(--page-pad-x)
-    calc(env(safe-area-inset-bottom) + 8svh);
+  display: flex;
+  flex-direction: column;
   background:
     radial-gradient(circle at 50% 58%, rgba(176,116,58,0.08), rgba(8,10,13,0) 34%),
     #050608;
@@ -165,11 +162,11 @@ body{
 }
 .launch-screen::before{
   content: "";
-  position: absolute;
+  position: fixed;
   width: min(94vw, 58svh);
   height: min(94vw, 58svh);
   left: 50%;
-  top: 42svh;
+  top: 48svh;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(226,162,86,0.22) 0%, rgba(226,162,86,0.11) 34%, rgba(226,162,86,0) 72%);
   opacity: 0;
@@ -187,7 +184,7 @@ body{
   pointer-events: none;
 }
 .launch-rays{
-  position: absolute;
+  position: fixed;
   inset: -18%;
   opacity: 0;
   transform: translate3d(-2%, 1%, 0) scale(1);
@@ -218,7 +215,7 @@ body{
   transform: translate3d(2%, -1%, 0) scale(1.012);
 }
 .launch-tree{
-  position: absolute;
+  position: fixed;
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom) + 8svh);
   width: min(68vw, 34svh);
@@ -259,19 +256,23 @@ body{
   0%, 100%{ transform: translate3d(-50%, 0, 0) scale(0.995); }
   50%{ transform: translate3d(-50%, 0, 0) scale(1.005); }
 }
-.launch-content{
-  position: absolute;
-  inset:
-    calc(env(safe-area-inset-top) + 5svh)
-    var(--page-pad-x)
-    calc(env(safe-area-inset-bottom) + 10svh);
-  z-index: 1;
-  width: auto;
-  max-width: none;
-  min-height: 0;
-  display: block;
-  text-align: center;
-  animation: launchCameraBreath 6.8s ease-in-out infinite;
+.launch-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: min(100%, 420px);
+
+    margin: 0 auto;
+
+    padding: 24px;
+
+    min-height: 100dvh;
+
+    text-align: center;
+
+    gap: 2rem;
 }
 @keyframes launchCameraBreath{
   0%, 100%{ transform: translate3d(0, 0, 0) scale(0.996); }
@@ -284,26 +285,23 @@ body{
   filter: blur(7px);
   transform: translate3d(0, 12px, 0);
 }
-.launch-mark{
-  position: absolute;
-  left: 50%;
-  top: 38svh;
-  margin: 0;
-  opacity: 0;
-  filter: blur(7px);
-  transform: translate3d(-50%, -50%, 0);
-  font-size: clamp(4rem, 10.2svh, 5.7rem);
-  line-height: 1;
-  text-shadow: 0 0 34px rgba(226,162,86,0.18);
+.launch-mark {
+    margin: 0 0 2rem 0;
+
+    opacity: 0;
+    filter: blur(7px);
+
+    transform: translateY(12px);
+
+    font-size: clamp(2.8rem, 7vw, 3.8rem);
+
+    line-height: 1;
+
+    text-shadow: 0 0 34px rgba(226, 162, 86, 0.18);
 }
 .launch-reminder{
-  position: absolute;
-  left: 50%;
-  top: 72svh;
-  width: min(85vw, 42svh);
-  max-width: 350px;
+  width: 100%;
   margin: 0;
-  transform: translateX(-50%);
 }
 .launch-reminder-line,
 .launch-reminder-source{
@@ -328,11 +326,11 @@ body{
 .launch-screen.show-mark .launch-mark{
   opacity: 1;
   filter: blur(0);
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate3d(0, 0, 0);
   transition: opacity 0.95s ease, filter 0.95s ease, transform 0.95s ease;
 }
 .launch-particles{
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
   opacity: 0;
@@ -512,48 +510,6 @@ button{ font-family: inherit; }
   padding-bottom: calc(28px + env(safe-area-inset-bottom));
 }
 
-.intention-card{
-  background: var(--surface);
-  border: 1px solid rgba(var(--shadow-color), 0.06);
-  border-radius: 22px;
-  padding: 17px 16px 16px;
-  margin: 0 0 16px;
-  box-shadow: 0 1px 2px rgba(var(--shadow-color),0.03), 0 8px 24px rgba(var(--shadow-color),0.045);
-}
-.intention-title{
-  margin: 0 0 3px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
-.intention-subtitle{
-  margin: 0 0 13px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-.intention-options{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-}
-.intention-btn{
-  min-height: 46px;
-  border: 1px solid var(--divider);
-  border-radius: 14px;
-  background: var(--surface-raised);
-  color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-.intention-btn.is-selected{
-  color: var(--text);
-  border-color: rgba(201, 119, 60, 0.36);
-  background: rgba(201, 119, 60, 0.08);
-}
 
 .session-cards{
   display: flex;
@@ -1253,7 +1209,7 @@ button{ font-family: inherit; }
   <section class="screen is-active" id="screen-home" aria-label="Home">
     <div class="horizon" id="home-horizon">
       <div class="horizon-content">
-        <p class="greeting arabic" id="home-greeting" lang="ar">&nbsp;</p>
+        <p class="greeting arabic" id="home-greeting" lang="ar">السلام عليكم ورحمة الله وبركاته</p>
         <p class="greeting-date" id="home-date">&nbsp;</p>
         <p class="home-reminder-label">Today's Reminder</p>
         <p class="home-reminder" id="home-reminder">&nbsp;</p>
@@ -1261,18 +1217,6 @@ button{ font-family: inherit; }
     </div>
 
     <div class="home-scroll">
-      <div class="intention-card" aria-labelledby="intention-title">
-        <p class="intention-title" id="intention-title">Before entering the digital world...</p>
-        <p class="intention-subtitle">"What is your intention?"</p>
-        <div class="intention-options" id="intention-options">
-          <button class="intention-btn" data-intention="Learn" aria-pressed="false">📖 Learn</button>
-          <button class="intention-btn" data-intention="Work" aria-pressed="false">💼 Work</button>
-          <button class="intention-btn" data-intention="Search" aria-pressed="false">🔍 Search</button>
-          <button class="intention-btn" data-intention="Communicate" aria-pressed="false">💬 Communicate</button>
-          <button class="intention-btn" data-intention="Entertainment" aria-pressed="false">🎥 Entertainment</button>
-          <button class="intention-btn" data-intention="Worship" aria-pressed="false">🕌 Worship</button>
-        </div>
-      </div>
 
       <div class="session-cards">
         <button class="session-card" data-session="morning" id="card-morning">
@@ -1387,6 +1331,15 @@ button{ font-family: inherit; }
       <button data-value="light">Light</button>
       <button data-value="dark">Dark</button>
       <button data-value="system">System</button>
+    </div>
+  </div>
+
+  <div class="sheet-section">
+    <p class="sheet-section-label">Arabic Font</p>
+    <div class="segmented" id="arabic-font-segmented">
+      <button data-value="KFGQPC Uthmanic Script">Uthmanic</button>
+      <button data-value="Amiri">Amiri</button>
+      <button data-value="serif">System</button>
     </div>
   </div>
 
@@ -1517,6 +1470,7 @@ button{ font-family: inherit; }
   function defaultData(){
     return {
       theme: 'system',
+      arabicFont: 'KFGQPC Uthmanic Script',
       arabicSize: 'M',
       englishSize: 'M',
       reduceMotion: false,
@@ -1833,8 +1787,10 @@ button{ font-family: inherit; }
   function applyExperienceSettings(){
     document.documentElement.classList.toggle('reduce-motion', !!state.reduceMotion);
     document.documentElement.classList.toggle('reading-mode', !!state.readingMode);
+    document.documentElement.style.setProperty('--arabic-font', state.arabicFont);
     els.toggleReduceMotion.checked = !!state.reduceMotion;
     els.toggleReadingMode.checked = !!state.readingMode;
+    updateSegmented('arabic-font-segmented', state.arabicFont);
   }
 
   function runLaunchSequence(){
@@ -1955,16 +1911,6 @@ button{ font-family: inherit; }
       card.setAttribute('aria-label', card.dataset.session === 'morning' ? 'Open morning adhkar' : 'Open evening adhkar');
     });
 
-    document.querySelectorAll('.intention-btn').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        document.querySelectorAll('.intention-btn').forEach(function(other){
-          const selected = other === btn;
-          other.classList.toggle('is-selected', selected);
-          other.setAttribute('aria-pressed', selected ? 'true' : 'false');
-        });
-      });
-    });
-
     els.btnContinue.addEventListener('click', function(){
       openSession(bestContinueTarget() || recommendedSession());
     });
@@ -1989,6 +1935,14 @@ button{ font-family: inherit; }
         applyTheme();
       });
     });
+    document.querySelectorAll('#arabic-font-segmented button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.arabicFont = btn.dataset.value;
+        saveData();
+        applyExperienceSettings();
+      });
+    });
+
     document.querySelectorAll('#arabic-size-segmented button').forEach(function(btn){
       btn.addEventListener('click', function(){
         state.arabicSize = btn.dataset.value;
