@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thanal-offline-v2';
+const CACHE_NAME = 'thanal-offline-v3';
 
 const ASSETS = [
   './',
